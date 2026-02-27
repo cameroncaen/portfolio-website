@@ -1,0 +1,120 @@
+.contact {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+
+/* Amber radial glow */
+.contact__glow {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse at center top, rgba(232, 160, 48, 0.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.contact__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.contact__intro {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 1.5rem 2rem;
+  text-align: left;
+  /* chamfered corners */
+  clip-path: polygon(
+    var(--cut-sm) 0,
+    100% 0,
+    100% calc(100% - var(--cut-sm)),
+    calc(100% - var(--cut-sm)) 100%,
+    0 100%,
+    0 var(--cut-sm)
+  );
+  position: relative;
+}
+
+/* Top accent rule on intro box */
+.contact__intro::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+}
+
+.contact__cta {
+  font-size: 0.9rem;
+  padding: 0.75rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.contact__resume {
+  margin-bottom: 3rem;
+}
+
+/* ── Social links ───────────────────────────────────────── */
+.contact__socials {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contact__social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  transition: color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.contact__social-link:hover {
+  color: var(--accent);
+  background: var(--accent-dim);
+  box-shadow: 0 0 16px var(--accent-glow);
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.contact__footer {
+  margin-top: 5rem;
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.contact__footer::before,
+.contact__footer::after {
+  content: '◆';
+  font-size: 0.4rem;
+  color: var(--accent);
+  opacity: 0.5;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .contact__socials { flex-direction: column; align-items: center; }
+}
